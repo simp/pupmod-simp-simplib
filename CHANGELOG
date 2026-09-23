@@ -1,3 +1,10 @@
+* Thu Dec 03 2026 Steven Pritchard <steve@sicura.us> - 7.2.4
+- Build the `simplib__auditd` fact from the `auditd_state` fact when the
+  `simp/auditd` module (11.0.0 or later) provides it, instead of running
+  `auditctl` and `ps` a second time. Without it, the fact gathers the data
+  itself as before. The result is the same either way, including `enabled`
+  reading `false` for an immutable (`-e 2`) rule set.
+
 * Mon Nov 30 2026 Steven Pritchard <steve@sicura.us> - 7.2.3
 - Fixed `simp_file_line` failing with "No such file or directory" when the
   target file does not exist. It now creates the file, as documented, with
