@@ -1,3 +1,14 @@
+* Mon Nov 30 2026 Steven Pritchard <steve@sicura.us> - 7.2.3
+- Fixed `simp_file_line` failing with "No such file or directory" when the
+  target file does not exist. It now creates the file, as documented, with
+  the default owner, group and mode. The directory must already exist.
+- Fixed `simp_file_line` joining the new line onto the last line of a file
+  that does not end with a newline
+- Fixed `simp_file_line` with `ensure => absent` never removing a `line` that
+  ends with a newline
+- Fixed `simp_file_line` with `ensure => absent` and `deconflict => true`
+  rewriting a file whose content a `file` resource manages
+
 * Mon Nov 30 2026 Roger Meier <r.meier@siemens.com> - 7.2.3
 - Fix the `runlevel` fact on systemd-only distributions without
   `/sbin/runlevel` (e.g. Fedora 43+). It now reports the highest active
