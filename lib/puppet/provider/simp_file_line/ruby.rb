@@ -2,13 +2,16 @@ Puppet::Type.type(:simp_file_line).provide(:ruby) do
   desc <<~EOM
     Provides the ability to prepend, append, or simply add lines to a file.
 
-    Will create the file if it doesn't exist.
+    Will create the file if it doesn't exist. The directory that holds it
+    must already exist.
   EOM
 
   def exists?
     if file_managed?
       Puppet.debug("Skipping #{resource.ref} due to deconflict = :true")
-      true
+      # Report whatever is wanted as already in place, so that neither
+      # `create` nor `destroy` touches the file that the File resource owns.
+      resource[:ensure] != :absent
     else
       lines.find do |line|
         line.chomp == resource[:line].chomp
@@ -27,7 +30,7 @@ Puppet::Type.type(:simp_file_line).provide(:ruby) do
   def destroy
     local_lines = lines
     File.open(resource[:path], 'w') do |fh|
-      fh.write(local_lines.reject { |l| l.chomp == resource[:line] }.join(''))
+      fh.write(local_lines.reject { |l| l.chomp == resource[:line].chomp }.join(''))
     end
   end
 
@@ -61,10 +64,21 @@ Puppet::Type.type(:simp_file_line).provide(:ruby) do
     #  file; for now assuming that this type is only used on
     #  small-ish config files that can fit into memory without
     #  too much trouble.
-    #
-    # A file that does not exist yet has no lines; it is created when the
-    # line is written.
-    @lines ||= File.exist?(resource[:path]) ? File.readlines(resource[:path]) : []
+    @lines ||= read_lines
+  end
+
+  # A file that does not exist yet has no lines; it is created when the line
+  # is written.
+  def read_lines
+    File.readlines(resource[:path])
+  rescue Errno::ENOENT
+    # In noop mode the directory may be created earlier in the same run.
+    dir = File.dirname(resource[:path])
+    unless resource.noop? || resource[:ensure] == :absent || File.directory?(dir)
+      raise Puppet::Error, "Cannot create '#{resource[:path]}': the directory '#{dir}' does not exist"
+    end
+
+    []
   end
 
   def handle_create_with_match
@@ -94,8 +108,10 @@ Puppet::Type.type(:simp_file_line).provide(:ruby) do
 
   def handle_create_without_match
     if resource[:prepend] != :true
+      # Do not join the new line onto a last line that has no newline.
+      separator = (lines.empty? || lines.last.end_with?("\n")) ? '' : "\n"
       File.open(resource[:path], 'a') do |fh|
-        fh.puts resource[:line]
+        fh.puts "#{separator}#{resource[:line]}"
       end
     else
       old_lines = lines
