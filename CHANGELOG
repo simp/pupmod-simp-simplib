@@ -1,7 +1,7 @@
 * Mon Nov 30 2026 Roger Meier <r.meier@siemens.com> - 7.2.3
 - Fix the `runlevel` fact on systemd-only distributions without
   `/sbin/runlevel` (e.g. Fedora 43+). It now reports the highest active
-  runlevel-mapped target. Thanks to @bufferoverflow
+  runlevel-mapped target.
 
 * Mon Nov 23 2026 Hazel Caballero <hazel@sicura.us> - 7.2.2
 - Fixed Ruby 4 "literal string will be frozen" warnings from the `runlevel`
