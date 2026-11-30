@@ -1,3 +1,7 @@
+* Mon Nov 30 2026 Steven Pritchard <steve@sicura.us> - 7.2.4
+- Fixed `simp_file_line` failing with "No such file or directory" when the
+  target file does not exist. It now creates the file, as documented.
+
 * Mon Nov 30 2026 Roger Meier <r.meier@siemens.com> - 7.2.3
 - Fix the `runlevel` fact on systemd-only distributions without
   `/sbin/runlevel` (e.g. Fedora 43+). It now reports the highest active

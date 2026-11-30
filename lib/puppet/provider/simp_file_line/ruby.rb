@@ -61,7 +61,10 @@ Puppet::Type.type(:simp_file_line).provide(:ruby) do
     #  file; for now assuming that this type is only used on
     #  small-ish config files that can fit into memory without
     #  too much trouble.
-    @lines ||= File.readlines(resource[:path])
+    #
+    # A file that does not exist yet has no lines; it is created when the
+    # line is written.
+    @lines ||= File.exist?(resource[:path]) ? File.readlines(resource[:path]) : []
   end
 
   def handle_create_with_match
