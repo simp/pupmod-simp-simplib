@@ -21,7 +21,7 @@
 * [`reboot_notify`](#reboot_notify): Notifies users when a system reboot is required.  This type creates a file at $target the contents of which provide a summary of the reasons
 * [`runlevel`](#runlevel): Changes the system runlevel by re-evaluating the inittab or systemd link. Arguments:  name   - the runlevel to evaluate for the system  persi
 * [`script_umask`](#script_umask): Alters the umask settings in the passed file.
-* [`simp_file_line`](#simp_file_line): Ensures that a given line is contained within a file.  The implementation matches the full line, including whitespace at the beginning and en
+* [`simp_file_line`](#simp_file_line): **DEPRECATED:** Use `file_line` from puppetlabs-stdlib instead. This type will be removed in the next major release of simplib. `file_line` h
 
 ### Functions
 
@@ -653,6 +653,11 @@ The specific backend to use for this `script_umask` resource. You will seldom ne
 usually discover the appropriate provider for your platform.
 
 ### <a name="simp_file_line"></a>`simp_file_line`
+
+**DEPRECATED:** Use `file_line` from puppetlabs-stdlib instead. This type
+will be removed in the next major release of simplib. `file_line` has no
+equivalent of `deconflict`, so a site that manages the same file with a
+`File` resource must stop managing the line, or the file, in one place.
 
 Ensures that a given line is contained within a file.  The implementation
 matches the full line, including whitespace at the beginning and end.  If

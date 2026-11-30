@@ -1,3 +1,8 @@
+* Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 7.3.0
+- Deprecate the `simp_file_line` type in favor of `file_line` from
+  puppetlabs-stdlib. Using it now logs a deprecation warning (silence with
+  `SIMPLIB_NOLOG_DEPRECATIONS`); it will be removed in the next major release
+
 * Mon Nov 30 2026 Roger Meier <r.meier@siemens.com> - 7.2.3
 - Fix the `runlevel` fact on systemd-only distributions without
   `/sbin/runlevel` (e.g. Fedora 43+). It now reports the highest active

@@ -1,5 +1,10 @@
 Puppet::Type.newtype(:simp_file_line) do
   desc <<~EOT
+    **DEPRECATED:** Use `file_line` from puppetlabs-stdlib instead. This type
+    will be removed in the next major release of simplib. `file_line` has no
+    equivalent of `deconflict`, so a site that manages the same file with a
+    `File` resource must stop managing the line, or the file, in one place.
+
     Ensures that a given line is contained within a file.  The implementation
     matches the full line, including whitespace at the beginning and end.  If
     the line is not contained in the given file, Puppet will add the line to
@@ -59,6 +64,13 @@ Puppet::Type.newtype(:simp_file_line) do
   end
 
   validate do
+    unless ENV['SIMPLIB_NOLOG_DEPRECATIONS']
+      Puppet.deprecation_warning(
+        "The 'simp_file_line' type is deprecated and will be removed in the next major release of simplib. Use 'file_line' from puppetlabs-stdlib instead.",
+        'simplib::simp_file_line',
+      )
+    end
+
     unless self[:line] && self[:path]
       raise(Puppet::Error, 'Both line and path are required attributes')
     end
