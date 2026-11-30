@@ -679,6 +679,11 @@ Example:
 In this example, Puppet will ensure both of the specified lines are
 contained in the file /etc/sudoers.
 
+If the file does not exist, it is created with the default owner, group
+and mode. To control those, also declare a `file` resource for the path
+without `content` or `source`; it is applied first. The directory that
+holds the file must already exist.
+
 This is an enhancement to the stdlib file_line that allows for the
 following additional options:
   * prepend     => [binary] Prepend the line instead of appending it if not
