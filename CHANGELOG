@@ -1,3 +1,7 @@
+* Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 7.3.0
+- Deprecate the `simp_file_line` type in favor of `file_line` from
+  puppetlabs-stdlib. Using it now logs a deprecation warning (silence with
+  `SIMPLIB_NOLOG_DEPRECATIONS`); it will be removed in the next major release
 * Mon Nov 30 2026 Steven Pritchard <steve@sicura.us> - 7.2.3
 - Fixed `simp_file_line` failing with "No such file or directory" when the
   target file does not exist. It now creates the file, as documented, with
