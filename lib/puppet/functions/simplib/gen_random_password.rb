@@ -1,5 +1,8 @@
 # Generates a random password string.
 #
+# Each character is chosen with Ruby's `SecureRandom`: first one of the
+# character lists allowed by `complexity`, then a character from that list.
+#
 # Terminates catalog compilation if the password cannot be created
 # in the allotted time.
 #
@@ -27,6 +30,7 @@ Puppet::Functions.create_function(:'simplib::gen_random_password') do
   end
 
   def gen_random_password(length, complexity = nil, complex_only = false, timeout_seconds = 30)
+    require 'securerandom'
     require 'timeout'
     passwd = ''
     Timeout.timeout(timeout_seconds) do
@@ -60,26 +64,9 @@ Puppet::Functions.create_function(:'simplib::gen_random_password') do
                     ]
                   end
 
-      last_list_rand = nil
-      last_char_rand = nil
       Integer(length).times do |_i|
-        rand_list_index = rand(charlists.length).floor
-
-        if rand_list_index == last_list_rand
-          rand_list_index -= 1
-        end
-
-        last_list_rand = rand_list_index
-
-        rand_index = rand(charlists[rand_list_index].length).floor
-
-        if rand_index == last_char_rand
-          rand_index -= 1
-        end
-
-        passwd += charlists[rand_list_index][rand_index]
-
-        last_char_rand = rand_index
+        charlist = charlists[SecureRandom.random_number(charlists.length)]
+        passwd += charlist[SecureRandom.random_number(charlist.length)]
       end
     end
 

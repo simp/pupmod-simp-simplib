@@ -1,3 +1,9 @@
+* Tue Dec 08 2026 Steven Pritchard <steve@sicura.us> - 7.2.4
+- `simplib::gen_random_password` now picks characters with `SecureRandom`
+  instead of `Kernel#rand`, and no longer avoids repeating the previous
+  character or character class. This applies to every password and salt
+  `simplib::passgen` generates.
+
 * Mon Nov 30 2026 Steven Pritchard <steve@sicura.us> - 7.2.3
 - Fixed `simp_file_line` failing with "No such file or directory" when the
   target file does not exist. It now creates the file, as documented, with
