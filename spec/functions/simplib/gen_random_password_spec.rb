@@ -60,6 +60,24 @@ describe 'simplib::gen_random_password' do
     end
   end
 
+  context 'random source' do
+    it 'picks the character list and each character with SecureRandom' do
+      expect(SecureRandom).to receive(:random_number).exactly(32).times.and_call_original
+      result = subject.execute(16) # rubocop:disable RSpec/NamedSubject
+      expect(result.length).to be(16)
+    end
+
+    it 'does not adjust repeated choices' do
+      allow(SecureRandom).to receive(:random_number).and_return(0)
+      expect(subject.execute(16, 2)).to eq('a' * 16) # rubocop:disable RSpec/NamedSubject
+    end
+
+    it 'can pick the last character of the last list' do
+      allow(SecureRandom).to receive(:random_number) { |n| n - 1 }
+      expect(subject.execute(8, 1)).to eq('~' * 8) # rubocop:disable RSpec/NamedSubject
+    end
+  end
+
   context 'errors' do
     # This test is timing sensitive.  It may not fail if the test machine
     # processes faster than the dev machine.
